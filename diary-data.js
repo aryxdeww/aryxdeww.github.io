@@ -6,8 +6,18 @@
 // - Aryok 2026
 
 const diaryEntries = [
-
-
+    {
+        title: "GW PENGEN CEWE YANDERE PLISS",
+        file: "08-yandere.txt",
+        codename: "yandere",
+        type: "regular"
+    },
+    {
+        title: "Rings wit her name on 'em",
+        file: "07-rwhnoe.txt",
+        codename: "rings",
+        type: "special"
+    },
     {
         title: "Tentang situs yang kalian lihat sekarang.",
         file: "06-as.txt",
@@ -39,14 +49,8 @@ const diaryEntries = [
         type: "regular"
     },
     {
-        title: "Fictophile: Origin",
+        title: "The Origin of My Fictophilia",
         file: "01-ymsi.txt",
-        codename: "ymsi",
-        type: "special"
-    },
-    {
-        title: "Fictophile: Clarification (README!)",
-        file: "02-ymsi.txt",
         codename: "ymsi",
         type: "special"
     }

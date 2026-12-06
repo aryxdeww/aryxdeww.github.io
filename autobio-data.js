@@ -152,14 +152,7 @@ foods: [
         }
     ],
 songs: [
-        {
-            codename: "its-gonna-be-me",
-            title: "It's Gonna Be Me",
-            artist: "*NSYNC",
-            album: "No Strings Attached",
-            cover: "assets/autobiography/media/songs/nsync-igbm-cover.webp",
-            file: "song-igbm.txt"
-        },
+
         {
             codename: "paparazzi-dubstep",
             title: "Paparazzi (Dubstep)",
@@ -168,6 +161,14 @@ songs: [
             album: "-",
             cover: "assets/autobiography/media/songs/alximo-pprz-cover.webp",
             file: "song-paparazzi.txt"
+        },
+        {
+            codename: "its-gonna-be-me",
+            title: "It's Gonna Be Me",
+            artist: "*NSYNC",
+            album: "No Strings Attached",
+            cover: "assets/autobiography/media/songs/nsync-igbm-cover.webp",
+            file: "song-igbm.txt"
         },
         {
             codename: "masquerade",
@@ -192,6 +193,14 @@ songs: [
             album: "The Love Album",
             cover: "assets/autobiography/media/songs/ngcmlfy-cover.webp",
             file: "song-ngcmlfy.txt"
+        },
+        {
+            codename: "somh",
+            title: "Shape of My Heart",
+            artist: "Backstreet Boys",
+            album: "Black & Blue",
+            cover: "assets/autobiography/media/songs/somh-cover.webp",
+            file: "song-somh.txt"
         }
     ]
 };

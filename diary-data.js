@@ -7,6 +7,12 @@
 
 const diaryEntries = [
     {
+        title: "Ingin melakukan photoshoot namun enggan keluar rumah",
+        file: "09-photoshoot.txt",
+        codename: "photoshoot",
+        type: "regular"
+    },
+    {
         title: "GW PENGEN CEWE YANDERE PLISS",
         file: "08-yandere.txt",
         codename: "yandere",

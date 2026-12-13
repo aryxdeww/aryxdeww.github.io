@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARYXDEWW | Profile</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23935cd8'><path d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           ★ [GLOBAL CORE & PALETTE - UNIFIED SOLID THEME] ★
+           ========================================================================== */
+        :root {
+            --color-bg-page: #1a171d;
+            --color-bg-card: #28232d;
+            --color-primary: #935cd8;
+            --color-hover: #977eb6;
+            --color-text-muted: #a899bc;
+            --color-text-main: #d4d4d4;
+            --color-diary-text: #e4dcf0;
+            --color-border: #3d3546;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, .modal-content {
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-border) var(--color-bg-page);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--color-bg-page); }
+        ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            background-color: var(--color-bg-page);
+            color: var(--color-text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px 15px 40px 15px;
+        }
+
+        .main-wrapper {
+            width: 100%;
+            max-width: 740px;
+            background-color: var(--color-bg-card);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .view-hidden {
+            display: none !important;
+        }
+
+        /* ==========================================================================
+           ★ [TOP DIRECTORY PLANK & HAMBURGER MENU] ★
+           ========================================================================== */
+        .top-plank {
+            width: 100%;
+            max-width: 740px;
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 50;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .dir-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            font-family: monospace;
+        }
+
+        .dir-indicator i {
+            font-size: 1.05rem;
+            color: var(--color-hover);
+        }
+
+        .hamburg-btn {
+            background-color: var(--color-bg-page);
+            border: 1px solid var(--color-border);
+            color: var(--color-text-muted);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .hamburg-btn:hover, .hamburg-btn.active {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background-color: #211d26;
+        }
+
+        .nav-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-primary);
+            border-radius: 12px;
+            padding: 6px;
+            min-width: 210px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-dropdown.open {
+            display: flex;
+            animation: dropdownFade 0.18s ease-out;
+        }
+
+        @keyframes dropdownFade {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-option {
+            background: transparent;
+            border: none;
+            color: var(--color-text-main);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-option:hover {
+            background-color: var(--color-bg-page);
+            color: #ffffff;
+        }
+
+        .nav-option.active-route {
+            background-color: rgba(147, 92, 216, 0.15);
+            color: var(--color-primary);
+        }
+
+        /* ==========================================================================
+           ##########################################################################
+           ★ [STYLES SECTION 1: AUTOBIOGRAPHY (DISCORD HEADER + SOCIALS + CONTENT)] ★
+           ##########################################################################
+           ========================================================================== */
+        .section { margin-bottom: 35px; }
+
+        .discord-header { margin-bottom: 30px; }
+
+        .profile-banner {
+            margin: -35px -35px 0 -35px;
+            height: 165px;
+            background-color: #211d26;
+            border-bottom: 1px solid var(--color-border);
+            overflow: hidden;
+        }
+
+        .banner-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .header-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            margin-top: -48px;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-pic {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            border: 5px solid var(--color-bg-card);
+            box-shadow: 0 0 0 2px var(--color-primary);
+            background-color: var(--color-bg-card);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .discord-badge-pill {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            background-color: var(--color-bg-page);
+            border: 1px solid var(--color-border);
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        .badge-btn {
+            background: transparent;
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .badge-btn:hover {
+            background-color: #28232d;
+            transform: scale(1.15);
+        }
+
+        .badge-btn img {
+            width: 15px;
+            height: 15px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-text h1 {
+            color: var(--color-primary);
+            font-size: 1.75rem;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            line-height: 1.15;
+        }
+
+        .aka-text {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-top: 2px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .header-bio {
+            font-size: 0.9rem;
+            color: var(--color-text-main);
+            background-color: var(--color-bg-page);
+            border: 1px solid var(--color-border);
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        /* --- Social Links (Migrated from Profile Card) --- */
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: var(--color-bg-page);
+            color: var(--color-text-muted);
+            font-size: 17px;
+            text-decoration: none !important;
+            border: 1px solid var(--color-border);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--color-primary);
+            color: var(--color-bg-page);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .section-heading {
+            font-size: 1.15rem;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-heading::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background-color: var(--color-primary);
+            border-radius: 2px;
+        }
+
+        a { color: var(--color-hover); text-decoration: none; transition: color 0.2s ease; }
+        a:hover { color: var(--color-primary); text-decoration: underline; }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.92rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            background-color: var(--color-bg-page);
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--color-border);
+        }
+
+        .info-list li strong {
+            color: var(--color-text-muted);
+            width: 100px;
+            flex-shrink: 0;
+        }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .item-btn {
+            background-color: var(--color-bg-page);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            font-family: inherit;
+            text-align: left;
+            color: inherit;
+        }
+
+        .item-btn:hover {
+            background-color: #221e27;
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .item-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--color-border);
+            flex-shrink: 0;
+            background-color: var(--color-bg-card);
+        }
+
+        .item-btn:hover .item-avatar { border-color: var(--color-primary); }
+
+        .item-info { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+        .item-title { font-weight: 700; font-size: 0.95rem; color: var(--color-primary); line-height: 1.2; }
+        .item-subtitle { font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.2; }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            border-top: 1px solid var(--color-border);
+            padding-top: 22px;
+            line-height: 1.7;
+        }
+
+        /* ==========================================================================
+           ##########################################################################
+           ★ [STYLES SECTION 2: DIARY (GRID & SPECIAL BLING-BORDER)] ★
+           ##########################################################################
+           ========================================================================== */
+        .diary-header {
+            text-align: center;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .diary-header h2 {
+            color: var(--color-primary);
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .diary-subtitle {
+            color: var(--color-text-muted);
+            font-size: 0.92rem;
+        }
+
+        #diaryContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        /* --- Regular Diary Card --- */
+        .diary-card {
+            background-color: var(--color-bg-page);
+            color: var(--color-diary-text);
+            border: 1px solid var(--color-border);
+            padding: 18px 20px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 0.98rem;
+            font-weight: 600;
+            text-align: left;
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: inherit;
+        }
+
+        .diary-card:hover {
+            transform: translateY(-3px);
+            background-color: #221e27;
+            border-color: var(--color-primary);
+            color: #ffffff;
+        }
+
+        /* --- Special Diary Card (Solid + Bling Border & Shimmer) --- */
+        .diary-card.special {
+            background-color: var(--color-bg-page);
+            border: 1.5px solid var(--color-primary);
+            position: relative;
+            overflow: hidden;
+            animation: blingBorder 2.6s ease-in-out infinite alternate;
+        }
+
+        .diary-card.special::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 150%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(147, 92, 216, 0.12) 35%,
+                rgba(228, 220, 240, 0.28) 50%,
+                rgba(147, 92, 216, 0.12) 65%,
+                transparent 100%
+            );
+            transform: skewX(-25deg);
+            animation: mythicShimmer 3.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .diary-card.special:hover {
+            transform: translateY(-4px);
+            background-color: #241f2a;
+            border-color: #b484f3;
+            box-shadow: 0 0 22px rgba(147, 92, 216, 0.65);
+        }
+
+        @keyframes blingBorder {
+            0% {
+                border-color: var(--color-primary);
+                box-shadow: 0 0 8px rgba(147, 92, 216, 0.25), inset 0 0 4px rgba(147, 92, 216, 0.1);
+            }
+            100% {
+                border-color: #c49bf8;
+                box-shadow: 0 0 20px rgba(147, 92, 216, 0.6), inset 0 0 8px rgba(147, 92, 216, 0.2);
+            }
+        }
+
+        @keyframes mythicShimmer {
+            0% { left: 150%; }
+            35%, 100% { left: -150%; }
+        }
+
+        /* ==========================================================================
+           ★ [UNIFIED MARKDOWN CONTENT STYLES (ALL MODALS)] ★
+           ========================================================================== */
+        .md-body-text {
+            color: var(--color-diary-text);
+            line-height: 1.72;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+        }
+
+        /* ==========================================================================
+           ★ [CUSTOMIZE HEADING GAP HERE (#, ##, ### DI DALAM SEMUA MODAL)] ★
+           Ubah angka margin (atas kanan bawah kiri) di bawah ini untuk atur jarak!
+           ========================================================================== */
+        .md-h1, .md-h2, .md-h3 {
+            color: var(--color-primary);
+            margin: 6px 0 5px 0; /* <-- JARAK ATAS & BAWAH HEADING (#, ##, ###) */
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .md-h1 { font-size: 1.35rem; border-bottom: 1px dashed var(--color-text-muted); padding-bottom: 4px; }
+        .md-h2 { font-size: 1.2rem; }
+        .md-h3 { font-size: 1.06rem; }
+        /* ========================================================================== */
+
+        .md-link {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed var(--color-primary);
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .md-link:hover { color: #ffffff; border-bottom-style: solid; text-decoration: none; }
+
+        .md-img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 12px 0;
+            display: block;
+            border: 1px solid var(--color-border);
+        }
+
+        .md-quote {
+            margin: 8px 0;
+            padding: 10px 16px;
+            background-color: var(--color-bg-page);
+            border-left: 4px solid var(--color-primary);
+            color: var(--color-text-muted);
+            font-style: italic;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .md-code {
+            background-color: var(--color-bg-page);
+            color: var(--color-primary);
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.9em;
+            border: 1px solid var(--color-border);
+        }
+
+        .md-codeblock {
+            display: block;
+            background-color: var(--color-bg-page);
+            color: var(--color-primary);
+            padding: 12px 14px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 1px solid var(--color-border);
+            font-family: monospace;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        /* ==========================================================================
+           ★ [UNIFIED MODAL SYSTEM] ★
+           ========================================================================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 13, 17, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-primary);
+            border-radius: 1px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+            animation: modalFadeIn 0.2s ease-out;
+        }
+
+        .badge-modal-content { max-width: 360px; }
+        .diary-modal-content { max-width: 680px; max-height: 82vh; }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--color-border);
+            background-color: var(--color-bg-page);
+            flex-shrink: 0;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--color-primary);
+            font-size: 1.15rem;
+            font-weight: 900;
+            padding-right: 16px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--color-text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+        .close-btn:hover { color: var(--color-primary); }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--color-border);
+            margin-bottom: 16px;
+            background-color: var(--color-bg-page);
+        }
+        .song-modal-img { aspect-ratio: 1/1; max-width: 220px; margin: 0 auto 16px auto; display: block; }
+        .badge-modal-subtitle { font-size: 0.92rem; color: var(--color-text-main); line-height: 1.6; margin: 0; }
+
+        .song-meta {
+            background-color: var(--color-bg-page);
+            padding: 12px 16px;
+            border-radius: 10px;
+            border-left: 3px solid var(--color-primary);
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+        }
+        .song-meta span { display: block; margin-bottom: 4px; }
+        .song-meta span:last-child { margin-bottom: 0; }
+        .song-meta strong { color: var(--color-primary); }
+
+        .action-link {
+            display: block;
+            text-align: center;
+            background-color: var(--color-primary);
+            color: #ffffff !important;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-top: 18px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            text-decoration: none !important;
+        }
+        .action-link:hover {
+            background-color: var(--color-hover);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 520px) {
+            .main-wrapper { padding: 24px; }
+            .profile-banner { margin: -24px -24px 0 -24px; height: 125px; }
+            .header-top-row { margin-top: -40px; }
+            .profile-pic { width: 82px; height: 82px; border-width: 4px; }
+            .header-text h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     ★ [TOP DIRECTORY PLANK & HAMBURGER NAVIGATION] ★
+     ========================================================================== -->
+<nav class="top-plank" aria-label="Directory Navigation">
+    <div class="dir-indicator">
+        <i class="fas fa-folder-open"></i>
+        <span id="dirPathText">~/AUTOBIOGRAPHY</span>
+    </div>
+
+    <button id="hamburgBtn" class="hamburg-btn" aria-label="Menu Direktori" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div id="navDropdown" class="nav-dropdown">
+        <button class="nav-option active-route" data-target="autobiography">
+            <i class="fas fa-user-astronaut"></i> ~/AUTOBIOGRAPHY
+        </button>
+        <button class="nav-option" data-target="diary">
+            <i class="fas fa-book-dead"></i> ~/DIARY
+        </button>
+    </div>
+</nav>
+
+<div class="main-wrapper">
+
+    <!-- ==========================================================================
+         ##########################################################################
+         ★ [HTML SECTION 1: AUTOBIOGRAPHY VIEW (DYNAMIC CONTAINERS)] ★
+         ##########################################################################
+         ========================================================================== -->
+    <div id="viewAutobiography">
+        <header class="discord-header">
+            <div class="profile-banner">
+                <img src="assets/autobiography/media/banner.webp" alt="Profile Banner" class="banner-pic">
+            </div>
+
+            <div class="header-top-row">
+                <img src="assets/autobiography/media/icon.webp" alt="Profile Picture" class="profile-pic">
+
+                <div class="discord-badge-pill">
+                    <button class="badge-btn"
+                        data-title="Linux Enthusiast (Lv.3)"
+                        data-subtitle="Mulai nyoba Linux dari Sep '24 lalu dengan dimulai dari PC yang speknya mengenaskan yaitu Celeron N2840 (yg masih kupake sampe sekarang)"
+                        aria-label="Linux Enthusiast (Lv.3)">🐧</button>
+                    <button class="badge-btn"
+                        data-title="Fictophile (Lv.Max)"
+                        data-subtitle="Mulai ngewaifuin Shirasu Azusa sejak 2023, dan menjadi fictophilia di tahun yang sama. dan akan aku buktikan bahwa kesetiaan diatas segalanya di konteks percintaan."
+                        aria-label="Fictophile (Lv.Max)">💜</button>
+                    <button class="badge-btn"
+                        data-title="Gamer (Lv.1)"
+                        data-subtitle="cuma main epep, mc, sama beberapa game ringan di pc serta ppsspp"
+                        aria-label="Gamer (Lv.1)">🎮</button>
+                </div>
+            </div>
+
+            <div class="header-text">
+                <h1>ARYXDEWW</h1>
+                <span class="aka-text">A.K.A Arya Dewangga</span>
+                <p class="header-bio">Selamat datang di situs profil aku, selamat membaca karya pecundang yang mungkin anda kenal ini ^^</p>
+
+                <div class="social-links">
+                    <a href="https://github.com/aryxdeww" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.instagram.com/aryxdeww" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@aryxdeww" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@aryxdeww" target="_blank" rel="noopener" class="social-icon" aria-label="TikTok" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <section id="about" class="section">
+            <h2 class="section-heading">Short Intro</h2>
+            <ul class="info-list">
+                <li><strong>Name</strong>: Arya Dewangga</li>
+                <li><strong>Aliases</strong>: Setsuna Aruya / Shirasu Aruya / RexDeww / Rexon</li>
+                <!--<li><strong>Title</strong>: "The Midnight Commander"; "The Fragile Knight"</li>-->
+                <li><strong>Zodiac</strong>: Aries</li>
+                <li><strong>B-Day</strong>: April 18th</li>
+                <li><strong>MBTI</strong>: INFP-T</li>
+                <li><strong>Personality</strong>: Introvert, Asocial, Fictophile</li>
+                <li><strong>Hobby</strong>: Gaming, Vibecoding (metode jaman purbakala)</li>
+            </ul>
+        </section>
+
+        <!-- SECTION: PROJECTS (Diisi otomatis oleh autobio-data.js) -->
+        <section id="projects" class="section">
+            <h2 class="section-heading">Projects</h2>
+            <div id="projectsContainer" class="item-grid"></div>
+        </section>
+
+        <!-- SECTION: MY GEAR & SETUP (Diisi otomatis oleh autobio-data.js) -->
+        <section id="setup" class="section">
+            <h2 class="section-heading">Gear 'n Setup</h2>
+            <div id="setupContainer" class="item-grid"></div>
+        </section>
+
+        <!-- SECTION: FAV. CHARS (Diisi otomatis oleh autobio-data.js) -->
+        <section id="characters" class="section">
+            <h2 class="section-heading">Favorite Characters</h2>
+            <div id="charactersContainer" class="item-grid"></div>
+        </section>
+
+        <!-- SECTION: FAV.GAMES (Diisi otomatis oleh autobio-data.js) -->
+        <section id="games" class="section">
+            <h2 class="section-heading">Favorite Games</h2>
+            <div id="gamesContainer" class="item-grid"></div>
+        </section>
+
+        <!-- SECTION: FAV.FOODnDRINK (Diisi otomatis oleh autobio-data.js) -->
+        <section id="foods" class="section">
+            <h2 class="section-heading">Favorite Foods & Drinks</h2>
+            <div id="foodsContainer" class="item-grid"></div>
+        </section>
+
+        <!-- SECTION: FAV.SONGS (Diisi otomatis oleh autobio-data.js) -->
+        <section id="songs" class="section">
+            <h2 class="section-heading">Favorite Songs</h2>
+            <div id="songsContainer" class="item-grid"></div>
+        </section>
+
+        <footer class="footer">
+            <i>Halaman ini bakal update terus karena ga semua hal bisa aku tambah dalam satu waktu, kalo mau lihat perkembangannya bisa lihat dari commit history repo ini di GitHub.</i>
+        </footer>
+    </div>
+
+    <!-- ==========================================================================
+         ##########################################################################
+         ★ [HTML SECTION 2: DIARY VIEW] ★
+         ##########################################################################
+         ========================================================================== -->
+    <div id="viewDiary" class="view-hidden">
+        <div class="diary-header">
+            <h2>ARYXDEWW DIARY</h2>
+            <p class="diary-subtitle">Ingin mencari tahu? jangan disini njir karena gwe bukan bakul tahu njirrr. tapi kalo mau cari tau soal aku ya disini tempatnya :D</p>
+        </div>
+
+        <div id="diaryContainer"></div>
+    </div>
+
+</div>
+
+<!-- ==========================================================================
+     ★ [ALL MODAL WINDOWS (BADGE, STANDARD, SONG, DIARY)] ★
+     ========================================================================== -->
+
+<!-- 1. MODAL KHUSUS BADGE (Title + Subtitle) -->
+<div id="badgeModal" class="modal-overlay">
+    <div class="modal-content badge-modal-content">
+        <div class="modal-header">
+            <h3 id="badgeTitle">Judul Badge</h3>
+            <button class="close-btn" data-close-modal="badgeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="badgeSubtitle" class="badge-modal-subtitle">Keterangan badge.</p>
+        </div>
+    </div>
+</div>
+
+<!-- 2. MODAL STANDAR AUTOBIOGRAPHY (Markdown + Fetch TXT) -->
+<div id="standardModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="stdTitle">Judul</h3>
+            <button class="close-btn" id="stdCloseBtn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <img id="stdImg" src="" alt="Banner" class="modal-img">
+            <div id="stdDesc" class="md-body-text">Memuat deskripsi...</div>
+            <a id="stdLink" href="#" target="_blank" rel="noopener" class="action-link">Link Teks</a>
+        </div>
+    </div>
+</div>
+
+<!-- 3. MODAL KHUSUS LAGU (Album Art + Meta + Markdown Fetch TXT) -->
+<div id="songModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="songTitle">Judul Lagu</h3>
+            <button class="close-btn" id="songCloseBtn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <img id="songImg" src="" alt="Album Cover" class="modal-img song-modal-img">
+            <div class="song-meta">
+                <span><strong>Artist:</strong> <span id="songArtist">Nama Artis</span></span>
+                <span><strong>Album:</strong> <span id="songAlbum">Nama Album</span></span>
+            </div>
+            <div id="songNotes" class="md-body-text">Memuat catatan lagu...</div>
+        </div>
+    </div>
+</div>
+
+<!-- 4. MODAL READER DIARY (UNTOUCHED LOGIC) -->
+<div id="diaryModal" class="modal-overlay">
+    <div class="modal-content diary-modal-content">
+        <div class="modal-header">
+            <h3 id="diaryModalTitle">Judul Diary</h3>
+            <button class="close-btn" id="diaryCloseBtn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="diaryModalBody" class="md-body-text">Memuat isi...</div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     ★ [EXTERNAL DATA SOURCES] ★
+     ========================================================================== -->
+<script src="/autobio-data.js"></script>
+<script src="/diary-data.js"></script>
+
+<script>
+    /* ==========================================================================
+       ★ [SCRIPT SECTION 0: DIRECTORY SWITCHER & HAMBURGER CONTROLLER] ★
+       ========================================================================== */
+    const hamburgBtn = document.getElementById("hamburgBtn");
+    const navDropdown = document.getElementById("navDropdown");
+    const dirPathText = document.getElementById("dirPathText");
+    const viewAutobiography = document.getElementById("viewAutobiography");
+    const viewDiary = document.getElementById("viewDiary");
+    const navOptions = document.querySelectorAll(".nav-option");
+
+    function switchDirectory(target) {
+        const isDiary = target === "diary";
+        viewAutobiography.classList.toggle("view-hidden", isDiary);
+        viewDiary.classList.toggle("view-hidden", !isDiary);
+        dirPathText.textContent = isDiary ? "~/DIARY" : "~/AUTOBIOGRAPHY";
+
+        navOptions.forEach(opt => {
+            opt.classList.toggle("active-route", opt.getAttribute("data-target") === target);
+        });
+
+        navDropdown.classList.remove("open");
+        hamburgBtn.classList.remove("active");
+        hamburgBtn.setAttribute("aria-expanded", "false");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    hamburgBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = navDropdown.classList.toggle("open");
+        hamburgBtn.classList.toggle("active", isOpen);
+        hamburgBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navOptions.forEach(opt => {
+        opt.addEventListener("click", () => {
+            switchDirectory(opt.getAttribute("data-target"));
+        });
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!navDropdown.contains(e.target) && e.target !== hamburgBtn) {
+            navDropdown.classList.remove("open");
+            hamburgBtn.classList.remove("active");
+            hamburgBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    /* ==========================================================================
+       ★ [UNIFIED MARKDOWN PARSER (AUTOBIOGRAPHY & DIARY)] ★
+       ========================================================================== */
+    function parseMarkdown(text, galleryBasePath) {
+        let parsed = text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+        const htmlTokens = [];
+        const stashToken = (html) => {
+            htmlTokens.push(html);
+            return `\u0000TOKEN${htmlTokens.length - 1}\u0000`;
+        };
+
+        // Blok Kode Multi-Baris: ```kode banyak baris```
+        parsed = parsed.replace(/```(?:\r?\n)?([\s\S]*?)(?:\r?\n)?```(?:\r?\n)?/g, (match, code) => {
+            return stashToken(`<pre class="md-codeblock"><code>${code}</code></pre>`);
+        });
+
+        // Gambar: ![alt](filename)
+        parsed = parsed.replace(/!\[(.*?)\]\((.*?)\)/g, (match, alt, filename) => {
+            return stashToken(`<img src="${galleryBasePath}/${filename}" alt="${alt}" class="md-img">`);
+        });
+
+        // Link: [teks](url)
+        parsed = parsed.replace(/\[(.*?)\]\((.*?)\)/g, (match, label, url) => {
+            return stashToken(`<a href="${url}" target="_blank" rel="noopener" class="md-link">${label}</a>`);
+        });
+
+        // Header (#, ##, ###)
+        parsed = parsed.replace(/^### (.*$)\r?\n?/gim, '<h3 class="md-h3">$1</h3>');
+        parsed = parsed.replace(/^## (.*$)\r?\n?/gim, '<h2 class="md-h2">$1</h2>');
+        parsed = parsed.replace(/^# (.*$)\r?\n?/gim, '<h1 class="md-h1">$1</h1>');
+
+        // Blok Kutipan Multi-Baris: >>> beberapa baris <<< atau >>> beberapa baris >>>
+        parsed = parsed.replace(/(?:&gt;|>){3}(?:\r?\n)?([\s\S]*?)(?:\r?\n)?(?:&lt;|<|&gt;|>){3}(?:\r?\n)?/g, (match, quote) => {
+            return `<blockquote class="md-quote">${quote}</blockquote>`;
+        });
+
+
+        // Kutipan Berurutan dengan (> teks) digabung jadi satu kotak utuh
+        parsed = parsed.replace(/(?:^\s*(?:&gt;|>)\s?.*(?:\r?\n|$))+/gim, (block) => {
+            const cleanLines = block
+                .replace(/\r?\n$/, "")
+                .split(/\r?\n/)
+                .map(line => line.replace(/^\s*(?:&gt;|>)\s?/, ""))
+                .join("\n");
+            return `<blockquote class="md-quote">${cleanLines}</blockquote>`;
+        });
+
+
+        // Kode Inline Satu Baris (`kode`)
+        parsed = parsed.replace(/`([^`\r\n]+)`/g, (match, code) => stashToken(`<code class="md-code">${code}</code>`));
+
+        // Formatting Teks: Underline (++), Bold+Italic (***), Bold (**), Italic (*)
+        parsed = parsed.replace(/\+\+(.*?)\+\+/g, '<u>$1</u>');
+        parsed = parsed.replace(/(\*\*\*|___)(.*?)\1/g, '<strong><em>$2</em></strong>');
+        parsed = parsed.replace(/(\*\*|__)(.*?)\1/g, '<strong>$2</strong>');
+        parsed = parsed.replace(/(\*|_)(.*?)\1/g, '<em>$2</em>');
+
+        // Kembalikan semua tag HTML yang diamankan
+        parsed = parsed.replace(/\u0000TOKEN(\d+)\u0000/g, (match, idx) => htmlTokens[Number(idx)]);
+
+        return parsed;
+    }
+
+
+    /* ==========================================================================
+       ##########################################################################
+       ★ [SCRIPT SECTION 1: AUTOBIOGRAPHY DYNAMIC RENDERER & FETCH TXT MODALS] ★
+       ##########################################################################
+       ========================================================================== */
+    history.replaceState(null, "");
+
+    const badgeModal = document.getElementById("badgeModal");
+    const stdModal = document.getElementById("standardModal");
+    const songModal = document.getElementById("songModal");
+
+    document.querySelectorAll(".badge-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+            document.getElementById("badgeTitle").textContent = this.getAttribute("data-title");
+            document.getElementById("badgeSubtitle").textContent = this.getAttribute("data-subtitle");
+            badgeModal.style.display = "flex";
+        });
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", function() {
+            document.getElementById(this.getAttribute("data-close-modal")).style.display = "none";
+        });
+    });
+
+    async function openStandardModal(item) {
+        document.getElementById("stdTitle").textContent = item.modalTitle || item.title;
+        document.getElementById("stdImg").src = item.banner;
+
+        const descEl = document.getElementById("stdDesc");
+        descEl.textContent = "Memuat deskripsi...";
+
+        const linkBtn = document.getElementById("stdLink");
+        if (item.link && item.linkText) {
+            linkBtn.href = item.link;
+            linkBtn.textContent = item.linkText;
+            linkBtn.style.display = "block";
+        } else {
+            linkBtn.style.display = "none";
+        }
+
+        stdModal.style.display = "flex";
+        history.pushState({ modalOpen: true }, "");
+
+        try {
+            const response = await fetch(`assets/autobiography/text/${item.file}`);
+            if (!response.ok) throw new Error("File tidak ditemukan");
+            const text = await response.text();
+            descEl.innerHTML = parseMarkdown(text, `assets/autobiography/media/${item.codename}`);
+        } catch (error) {
+            descEl.innerHTML = "Gagal memuat deskripsi. Antara berkas .txt belum dibuat atau terjadi kendala jaringan.";
+        }
+    }
+
+    async function openSongModal(item) {
+        document.getElementById("songTitle").textContent = item.title;
+        document.getElementById("songImg").src = item.cover;
+        document.getElementById("songArtist").textContent = item.artist;
+        document.getElementById("songAlbum").textContent = item.album || "-";
+
+        const notesEl = document.getElementById("songNotes");
+        notesEl.textContent = "Memuat catatan lagu...";
+
+        songModal.style.display = "flex";
+        history.pushState({ modalOpen: true }, "");
+
+        try {
+            const response = await fetch(`assets/autobiography/text/${item.file}`);
+            if (!response.ok) throw new Error("File tidak ditemukan");
+            const text = await response.text();
+            notesEl.innerHTML = parseMarkdown(text, `assets/autobiography/media/${item.codename}`);
+        } catch (error) {
+            notesEl.innerHTML = "Gagal memuat catatan lagu. Antara berkas .txt belum dibuat atau terjadi kendala jaringan.";
+        }
+    }
+
+    function renderAutobioSection(containerId, items, isSong = false) {
+        const container = document.getElementById(containerId);
+        if (!container || !items) return;
+
+        container.innerHTML = "";
+        items.forEach(item => {
+            const btn = document.createElement("button");
+            btn.className = "item-btn";
+            btn.innerHTML = `
+                <img src="${isSong ? item.cover : item.avatar}" alt="${item.title}" class="item-avatar">
+                <div class="item-info">
+                    <span class="item-title">${item.title}</span>
+                    <span class="item-subtitle">${item.subtitle || item.artist}</span>
+                </div>
+            `;
+            btn.onclick = () => isSong ? openSongModal(item) : openStandardModal(item);
+            container.appendChild(btn);
+        });
+    }
+
+    if (typeof autobioData !== "undefined") {
+        renderAutobioSection("projectsContainer", autobioData.projects);
+        renderAutobioSection("setupContainer", autobioData.setup);
+        renderAutobioSection("charactersContainer", autobioData.characters);
+        renderAutobioSection("gamesContainer", autobioData.games);
+        renderAutobioSection("foodsContainer", autobioData.foods);
+        renderAutobioSection("songsContainer", autobioData.songs, true);
+    }
+
+    /* ==========================================================================
+       ##########################################################################
+       ★ [SCRIPT SECTION 2: DIARY SYSTEM (UNTOUCHED LOGIC)] ★
+       ##########################################################################
+       ========================================================================== */
+    const diaryContainer = document.getElementById("diaryContainer");
+    const diaryModal = document.getElementById("diaryModal");
+    const diaryModalTitle = document.getElementById("diaryModalTitle");
+    const diaryModalBody = document.getElementById("diaryModalBody");
+    const diaryCloseBtn = document.getElementById("diaryCloseBtn");
+
+    function renderDiaryButtons(entries) {
+        diaryContainer.innerHTML = "";
+        entries.forEach(entry => {
+            const card = document.createElement("button");
+            card.className = entry.type === "special" ? "diary-card special" : "diary-card";
+            card.textContent = entry.title;
+            card.onclick = () => openDiaryModal(entry);
+            diaryContainer.appendChild(card);
+        });
+    }
+
+    async function openDiaryModal(entry) {
+        diaryModalTitle.textContent = entry.title;
+        diaryModalBody.textContent = "Memuat isi diary...";
+        diaryModal.style.display = "flex";
+        history.pushState({ modalOpen: true }, "");
+
+        try {
+            const response = await fetch(`assets/diary/text/${entry.file}`);
+            if (!response.ok) throw new Error("File tidak ditemukan");
+            const text = await response.text();
+            diaryModalBody.innerHTML = parseMarkdown(text, `assets/diary/gallery/${entry.codename}`);
+        } catch (error) {
+            diaryModalBody.innerHTML = "Gagal memuat. Antara file belum dibuat atau terjadi kendala jaringan.";
+        }
+    }
+
+    /* ==========================================================================
+       ★ [GLOBAL MODAL CLOSE, BACK BUTTON & ESCAPE KEY HANDLER] ★
+       ========================================================================== */
+    function closeActiveFetchModal() {
+        if (history.state && history.state.modalOpen) {
+            history.back();
+        } else {
+            stdModal.style.display = "none";
+            songModal.style.display = "none";
+            diaryModal.style.display = "none";
+        }
+    }
+
+    window.addEventListener("popstate", () => {
+        stdModal.style.display = "none";
+        songModal.style.display = "none";
+        diaryModal.style.display = "none";
+    });
+
+    document.getElementById("stdCloseBtn").onclick = closeActiveFetchModal;
+    document.getElementById("songCloseBtn").onclick = closeActiveFetchModal;
+    diaryCloseBtn.onclick = closeActiveFetchModal;
+
+    if (typeof diaryEntries !== "undefined") {
+        renderDiaryButtons(diaryEntries);
+    }
+
+    window.addEventListener("click", (e) => {
+        if (e.target === badgeModal) badgeModal.style.display = "none";
+        if (e.target === stdModal || e.target === songModal || e.target === diaryModal) {
+            closeActiveFetchModal();
+        }
+    });
+
+    window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            badgeModal.style.display = "none";
+            if (stdModal.style.display === "flex" || songModal.style.display === "flex" || diaryModal.style.display === "flex") {
+                closeActiveFetchModal();
+            }
+            navDropdown.classList.remove("open");
+            hamburgBtn.classList.remove("active");
+        }
+    });
+</script>
+<!-- Kamu seharusnya ga liat teks ini...tapi karena udh terlanjur...aku cuma mau bilang terimakasih udah sepeduli itu denganku sampai ngulik kode ini sampai inspect. aku gapernah merasa dipeduliin seperti ini hehehe-->
+</body>
+</html>

@@ -179,6 +179,14 @@ songs: [
             file: "song-masquerade.txt"
         },
         {
+            codename: "crybaby",
+            title: "Cake",
+            artist: "Melanie Martinez",
+            album: "Crybaby",
+            cover: "assets/autobiography/media/songs/crybaby-cover.webp",
+            file: "song-cake.txt"
+        },
+        {
             codename: "drowning",
             title: "Drowning",
             artist: "Backstreet Boys",
